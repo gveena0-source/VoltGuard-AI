@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltGuard AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    
+
+
+
+
+   <!-- Navigation -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        VoltGuard AI
+
+    </div>
+
+    <div class="nav-status">
+
+    <div class="status-item vertical-status">
+        <span class="status-title">🤖 AI Agent</span>
+        <div class="status-row">
+            <span id="aiDot" class="online-dot"></span>
+        <span id="aiNavStatus">ONLINE</span>
+        </div>
+    </div>
+
+    <div class="status-item">
+
+    <span class="status-title">🔌 ESP32</span>
+
+    <div class="status-row">
+        <span id="espDot" class="offline-dot"></span>
+        <span id="espStatus">NOT CONNECTED</span>
+    </div>
+
+</div>
+
+    <div class="status-item">
+
+    <span class="status-title">🌐 Internet</span>
+
+    <div class="status-row">
+        <span id="netDot" class="online-dot"></span>
+        <span id="netStatus">ONLINE</span>
+    </div>
+
+</div>
+
+    <div class="status-item">
+
+    <span class="status-title">🚨 Alert Service</span>
+
+    <div class="status-row">
+        <span id="alertDot" class="ready-dot"></span>
+        <span id="alertStatus">READY</span>
+    </div>
+
+</div>
+    <button id="commandBtn" onclick="toggleCommandCenter()">
+    Command Center
+</button>
+
+</div>
+
+
+
+</nav>
+
+<header class="header">
+
+    <h1>AI Electrical Safety Command Center</h1>
+
+    <p>
+
+        Intelligent Fault Detection • Real-Time Monitoring • AI Powered Protection
+
+    </p>
+
+</header>
+
+    <!-- Dashboard -->
+    <main class="dashboard">
+
+        <!-- Sensor Section -->
+        
+
+<section class="sensor-panel">
+
+    <div class="card">
+        <h3>⚡Voltage</h3>
+        <input type="number" id="voltage" placeholder="Enter Voltage (V)">
+    </div>
+
+    <div class="card">
+        <h3>🔋 Current</h3>
+        <input type="number" id="current" placeholder="Enter Current (A)">
+    </div>
+
+    <div class="card">
+        <h3>🌡 Temperature</h3>
+        <input type="number" id="temperature" placeholder="Enter Temperature (°C)">
+    </div>
+
+    <div class="card">
+        <h3>💨 Smoke</h3>
+
+        <input
+    type="number"
+    id="smoke"
+    placeholder="Enter Smoke Value (ppm)"
+>
+
+    </div>
+
+</section>
+
+        <!-- Analyze Button -->
+        <section class="button-section">
+
+           <button id="analyzeBtn" onclick="analyze()">
+    Analyze System
+</button>
+
+        </section>
+
+        <!-- AI Agent Panel -->
+
+<section class="ai-panel">
+
+    <div class="ai-header">
+
+        <div class="ai-avatar">
+            🤖
+        </div>
+
+        <div>
+
+            <h2>VoltGuard AI Agent</h2>
+
+            <p id="aiStatus">Status : Ready</p>
+
+        </div>
+
+    </div>
+
+    <div id="loading" class="loading">
+
+        🧠 AI is analyzing sensor data...
+
+    </div>
+
+    <div id="output">
+
+        Waiting for analysis...
+
+    </div>
+
+</section>
+
+        <!-- System Status -->
+        <section class="status-panel">
+
+    <div class="status-card">
+
+        <h3>🛡 Safety Level</h3>
+
+        <div id="safetyBadge" class="safe">
+
+            SAFE
+
+        </div>
+
+    </div>
+
+    <div class="status-card">
+
+        <h3>⚙ System Status</h3>
+
+        <p id="systemStatus">
+
+            Waiting...
+
+        </p>
+
+    </div>
+
+    
+    <div class="status-card">
+
+    <h3>🔌 Relay Status</h3>
+
+    <p>
+
+    <span id="relayDot" class="standby-dot"></span>
+
+    <span id="relayStatus">STANDBY</span>
+
+</p>
+
+</div>
+
+</section>
+        
+
+    </main>
+    <div id="overlay" class="overlay" onclick="toggleCommandCenter()"></div>
+    <!-- ================= COMMAND CENTER ================= -->
+
+<div id="commandCenter" class="command-center">
+
+    <div class="command-header">
+
+        <h2>⚡ Command Center</h2>
+
+        <button class="close-btn" onclick="toggleCommandCenter()">✕</button>
+
+    </div>
+
+    <div class="command-menu">
+
+        <button class="menu-btn" onclick="showGraphs()">
+    📈 Live Sensor Graphs
+</button>
+
+        <button class="menu-btn" onclick="showHistory()">
+    📜 History
+</button>
+        <button class="menu-btn" onclick="openPopup()">
+    📄 Download AI Report (PDF)
+</button>
+
+
+    </div>
+    <div id="commandContent" class="command-content">
+
+    <h3>Welcome to VoltGuard Command Center</h3>
+
+    <p>Select an option from the menu.</p>
+
+</div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script type="module" src="script.js"></script>
+<div id="graphModal" class="graph-modal">
+
+    <div class="graph-modal-content">
+
+        <span class="close-graph" onclick="closeGraphModal()">&times;</span>
+
+        <h2>📈 Live Electrical Parameters</h2>
+
+        <canvas id="expandedChart"></canvas>
+
+    </div>
+
+</div>
+<div id="downloadPopup" class="popup">
+
+    <div class="popup-content">
+
+        <h3>📄 Download AI Report</h3>
+
+        <p>Do you want to download the complete AI Report?</p>
+
+        <div class="popup-buttons">
+
+            <button class="popup-no" onclick="closePopup()">
+                No
+            </button>
+
+            <button class="popup-yes" onclick="confirmDownload()">
+                Yes
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<script type="module" src="firebase.js"></script>
+</body>
+
+</html>                    
